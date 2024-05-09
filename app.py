@@ -144,76 +144,76 @@ def show_records_page():
 def main():
     st.title("🍇葡萄叶病害识别系统")
 
-    if "username" not in st.session_state:
-        st.session_state["username"] = None
-    if "current_page" not in st.session_state:
-        st.session_state["current_page"] = "登录"
+    # if "username" not in st.session_state:
+    #     st.session_state["username"] = None
+    # if "current_page" not in st.session_state:
+    #     st.session_state["current_page"] = "登录"
 
-    if st.session_state["username"] is None:
-        if st.session_state["current_page"] == "登录":
-            st.subheader("登录")
-            username = st.text_input("用户名", key="login_username")
-            password = st.text_input("密码", type="password", key="login_password")
+    # if st.session_state["username"] is None:
+    #     if st.session_state["current_page"] == "登录":
+    #         st.subheader("登录")
+    #         username = st.text_input("用户名", key="login_username")
+    #         password = st.text_input("密码", type="password", key="login_password")
 
-            if st.button("登录"):
-                success, message, is_admin = login(username, password)
-                if success:
-                    st.session_state["username"] = username
-                    st.session_state["is_admin"] = is_admin
-                    st.session_state["current_page"] = "主页"
-                else:
-                    st.error(message)
+    #         if st.button("登录"):
+    #             success, message, is_admin = login(username, password)
+    #             if success:
+    #                 st.session_state["username"] = username
+    #                 st.session_state["is_admin"] = is_admin
+    #                 st.session_state["current_page"] = "主页"
+    #             else:
+    #                 st.error(message)
 
-            if st.button("前往注册"):
-                st.session_state["current_page"] = "注册"
+    #         if st.button("前往注册"):
+    #             st.session_state["current_page"] = "注册"
 
-        elif st.session_state["current_page"] == "注册":
-            st.subheader("注册新账号")
-            new_username = st.text_input("选择一个用户名", key="register_username")
-            new_password = st.text_input("设置一个密码", type="password", key="register_password")
-            if st.button("创建账号"):
-                success, message = register(new_username, new_password)
-                if success:
-                    st.success(message)
-                    st.session_state["current_page"] = "登录"
-                else:
-                    st.error(message)
+    #     elif st.session_state["current_page"] == "注册":
+    #         st.subheader("注册新账号")
+    #         new_username = st.text_input("选择一个用户名", key="register_username")
+    #         new_password = st.text_input("设置一个密码", type="password", key="register_password")
+    #         if st.button("创建账号"):
+    #             success, message = register(new_username, new_password)
+    #             if success:
+    #                 st.success(message)
+    #                 st.session_state["current_page"] = "登录"
+    #             else:
+    #                 st.error(message)
 
-            if st.button("已有账号？登录"):
-                st.session_state["current_page"] = "登录"
+    #         if st.button("已有账号？登录"):
+    #             st.session_state["current_page"] = "登录"
 
-    else:
-        st.success(f"😃欢迎 {st.session_state['username']}!")
-        if st.session_state.get("is_admin", False):
-            page = st.sidebar.selectbox("选择功能", ["🌿上传图片", "🔍记录查询", "⚙️管理功能"])
-            if page == "⚙️管理功能":
-                st.subheader("管理功能区")
-                users = read_users()
-                # 获取用户名列表
-                user_names = list(users.keys())
-                # 展示用户列表供管理员选择
-                selected_user = st.selectbox("选择一个用户进行操作", user_names)
-                # 如果管理员想要删除用户
-                if st.button("删除用户"):
-                    success, message = delete_user(selected_user)
-                    if success:
-                        st.success(message)
-                        # 重新加载页面或者进行其他操作以更新用户列表
-                    else:
-                        st.error(message)
-        else:
-            page = st.sidebar.selectbox("选择功能", ["🌿上传图片"])
+    # else:
+    #     st.success(f"😃欢迎 {st.session_state['username']}!")
+    #     if st.session_state.get("is_admin", False):
+    #         page = st.sidebar.selectbox("选择功能", ["🌿上传图片", "🔍记录查询", "⚙️管理功能"])
+    #         if page == "⚙️管理功能":
+    #             st.subheader("管理功能区")
+    #             users = read_users()
+    #             # 获取用户名列表
+    #             user_names = list(users.keys())
+    #             # 展示用户列表供管理员选择
+    #             selected_user = st.selectbox("选择一个用户进行操作", user_names)
+    #             # 如果管理员想要删除用户
+    #             if st.button("删除用户"):
+    #                 success, message = delete_user(selected_user)
+    #                 if success:
+    #                     st.success(message)
+    #                     # 重新加载页面或者进行其他操作以更新用户列表
+    #                 else:
+    #                     st.error(message)
+    #     else:
+    #         page = st.sidebar.selectbox("选择功能", ["🌿上传图片"])
 
-        if st.session_state["current_page"] == "主页":
-            if page == "🌿上传图片":
-                show_upload_page()
-            elif page == "🔍记录查询":
-                show_records_page()
+    #     if st.session_state["current_page"] == "主页":
+    #         if page == "🌿上传图片":
+    #             show_upload_page()
+    #         elif page == "🔍记录查询":
+    #             show_records_page()
 
-            if st.button("退出账号"):
-                st.session_state["username"] = None
-                st.session_state["current_page"] = "登录"
-                st.session_state["uploaded_flag"] = False
+    #         if st.button("退出账号"):
+    #             st.session_state["username"] = None
+    #             st.session_state["current_page"] = "登录"
+    #             st.session_state["uploaded_flag"] = False
 
 if __name__ == "__main__":
     main()

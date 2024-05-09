@@ -78,7 +78,6 @@ Keras-Preprocessing
 kiwisolver==1.4.3
 lazy_loader==0.2
 librosa==0.10.0.post2
-llvmlite==0.39.1
 lxml 
 markdown-it-py==3.0.0
 MarkupSafe 

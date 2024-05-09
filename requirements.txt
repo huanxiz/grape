@@ -163,8 +163,8 @@ tinycss2
 tokenizers==0.19.1
 toml 
 toolz 
-torch==2.0.0
 torchaudio==2.0.0
+torch==2.0.0+cu117
 torchvision==0.15.0
 tornado 
 tqdm==4.64.1

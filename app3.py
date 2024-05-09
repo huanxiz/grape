@@ -399,68 +399,68 @@ def main():
 
     else:
         st.success(f"****😃欢迎 {st.session_state['username']}!****")
-        if st.session_state.get("user_role", False) == "admin":
-            page = st.sidebar.selectbox("选择功能", ["🌿上传图片", "🔍记录查询", "💬 社区交流","⚙️管理用户",'🗑️删除帖子'])
-            if page == "⚙️管理用户":
-                st.subheader("管理功能区")
-                users = read_users()
-                # 获取用户名列表
-                user_names = list(users.keys())
-                # 展示用户列表供管理员选择
-                selected_user = st.selectbox("选择一个用户进行操作", user_names)
-                # 如果管理员想要删除用户
-                if st.button("删除用户"):
-                    success, message = delete_user(selected_user)
-                    if success:
-                        st.success(message)
-                        # 重新加载页面或者进行其他操作以更新用户列表
-                    else:
-                        st.error(message)
+        # if st.session_state.get("user_role", False) == "admin":
+        #     page = st.sidebar.selectbox("选择功能", ["🌿上传图片", "🔍记录查询", "💬 社区交流","⚙️管理用户",'🗑️删除帖子'])
+        #     if page == "⚙️管理用户":
+        #         st.subheader("管理功能区")
+        #         users = read_users()
+        #         # 获取用户名列表
+        #         user_names = list(users.keys())
+        #         # 展示用户列表供管理员选择
+        #         selected_user = st.selectbox("选择一个用户进行操作", user_names)
+        #         # 如果管理员想要删除用户
+        #         if st.button("删除用户"):
+        #             success, message = delete_user(selected_user)
+        #             if success:
+        #                 st.success(message)
+        #                 # 重新加载页面或者进行其他操作以更新用户列表
+        #             else:
+        #                 st.error(message)
 
-            if page == "🗑️删除帖子":
-                st.subheader("删除帖子")
-                posts = read_posts()
+        #     if page == "🗑️删除帖子":
+        #         st.subheader("删除帖子")
+        #         posts = read_posts()
 
-                for post in posts:
-                    st.text(f"{post['username']} - {post['timestamp']}")
-                    st.text_area("", value=post['content'], height=75, disabled=True)
+        #         for post in posts:
+        #             st.text(f"{post['username']} - {post['timestamp']}")
+        #             st.text_area("", value=post['content'], height=75, disabled=True)
 
-                    if st.button(f"删除帖子", key=f"delete_{post['id']}"):
-                        # 调用 delete_post 函数时传递帖子的唯一ID
-                        success, message = delete_post(post['id'])
-                        if success:
-                            st.success(message)
-                            st.experimental_rerun()  # 重新加载页面以更新帖子列表
-                        else:
-                            st.error(message)
+        #             if st.button(f"删除帖子", key=f"delete_{post['id']}"):
+        #                 # 调用 delete_post 函数时传递帖子的唯一ID
+        #                 success, message = delete_post(post['id'])
+        #                 if success:
+        #                     st.success(message)
+        #                     st.experimental_rerun()  # 重新加载页面以更新帖子列表
+        #                 else:
+        #                     st.error(message)
 
 
-        elif st.session_state.get("user_role", False) == "expert":
-            page = st.sidebar.selectbox("选择功能", ["🙍‍客服反馈","🌿上传图片", "🔍记录查询", "💬 社区交流", "📖病害库", "📊病害统计"])
-        else:
-            page = st.sidebar.selectbox("选择功能", ["🌿上传图片", "🔍记录查询", "💬 社区交流","🙍‍客服反馈","📖病害库","📊病害统计","🚜 农作物事务记录","🍀植物叶病害识别"])
+        # elif st.session_state.get("user_role", False) == "expert":
+        #     page = st.sidebar.selectbox("选择功能", ["🙍‍客服反馈","🌿上传图片", "🔍记录查询", "💬 社区交流", "📖病害库", "📊病害统计"])
+        # else:
+        #     page = st.sidebar.selectbox("选择功能", ["🌿上传图片", "🔍记录查询", "💬 社区交流","🙍‍客服反馈","📖病害库","📊病害统计","🚜 农作物事务记录","🍀植物叶病害识别"])
 
-        if st.session_state["current_page"] == "主页":
-            if page == "🌿上传图片":
-                show_upload_page()
-            elif page == "🔍记录查询":
-                show_records_page()
-            elif page == "💬 社区交流":
-                show_community_page()
-            elif page == "📖病害库":
-                disease_library()
-            elif page == "📊病害统计":
-                 disease_frequency(log_file_path)
-            elif page == "🙍‍客服反馈":
-                 kf_aq()
-            elif page == "🚜 农作物事务记录":
-                 agricultural_activities_page()
-            elif page == '🍀植物叶病害识别':
-                 leaves()
-            if st.button("退出账号"):
-                st.session_state["username"] = None
-                st.session_state["current_page"] = "登录"
-                st.session_state["uploaded_flag"] = False
+        # if st.session_state["current_page"] == "主页":
+        #     if page == "🌿上传图片":
+        #         show_upload_page()
+        #     elif page == "🔍记录查询":
+        #         show_records_page()
+        #     elif page == "💬 社区交流":
+        #         show_community_page()
+        #     elif page == "📖病害库":
+        #         disease_library()
+        #     elif page == "📊病害统计":
+        #          disease_frequency(log_file_path)
+        #     elif page == "🙍‍客服反馈":
+        #          kf_aq()
+        #     elif page == "🚜 农作物事务记录":
+        #          agricultural_activities_page()
+        #     elif page == '🍀植物叶病害识别':
+        #          leaves()
+        #     if st.button("退出账号"):
+        #         st.session_state["username"] = None
+        #         st.session_state["current_page"] = "登录"
+        #         st.session_state["uploaded_flag"] = False
 
 if __name__ == "__main__":
     main()

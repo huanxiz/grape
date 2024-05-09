@@ -131,7 +131,6 @@ PySocks
 pytesseract==0.3.10
 python-dateutil==2.9.0.post0
 pytz 
-pywin32==305.1
 pywinpty 
 PyYAML==6.0
 pyzmq 

@@ -176,3 +176,5 @@ typing_extensions==4.4.0
 tzdata==2022.1
 tzlocal 
 urllib3==1.26.12
+Rust
+Cargo

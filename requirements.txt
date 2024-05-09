@@ -85,8 +85,6 @@ matplotlib==3.5.2
 matplotlib-inline 
 mdurl==0.1.2
 mistune==0.8.4
-mkl-random 
-mkl-service==2.4.0
 mpmath==1.2.1
 msgpack==1.0.5
 multidict==6.0.2
@@ -180,15 +178,3 @@ typing_extensions==4.4.0
 tzdata==2022.1
 tzlocal 
 urllib3==1.26.12
-validators 
-watchdog==4.0.0
-wcwidth 
-webencodings==0.5.1
-websocket-client 
-Werkzeug==2.1.2
-widgetsnbextension 
-win-inet-pton 
-wincertstore==0.2
-xxhash==3.1.0
-yarl==1.8.1
-zipp
